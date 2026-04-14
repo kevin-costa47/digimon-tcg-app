@@ -1,0 +1,37 @@
+export interface IDigimonCard {
+  alt_effect: string;
+  artist: string | null;
+  attribute: string;
+  color: string;
+  color2: string | null;
+  color3: string | null;
+  color4: string | null;
+  date_added: string;
+  digi_type: string;
+  digi_type2: string | null;
+  digi_type3: string | null;
+  digi_type4: string | null;
+  dp: number;
+  evolution_color: string | null;
+  evolution_cost: number;
+  evolution_level: string | null;
+  form: string | null;
+  id: string;
+  level: number;
+  link_dp: number | null;
+  link_requirements: string;
+  main_effect: string;
+  name: string;
+  play_cost: number;
+  pretty_url: string;
+  rarity: string;
+  series: string;
+  set_name: string[];
+  source_effect: string;
+  stage: string | null;
+  tcgplayer_id: number;
+  tcgplayer_name: string;
+  type: string;
+  xros_req: string;
+  [key: string]: string | number | string[] | null;
+}

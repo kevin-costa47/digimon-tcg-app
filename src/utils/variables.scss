@@ -1,0 +1,19 @@
+:root {
+  /* TCG Primary Colors */
+  --digi-red: #e61c23; /* Aggressive / Attack */
+  --digi-blue: #0096da; /* Source Removal / Draw */
+  --digi-yellow: #fff100; /* DP Reduction / Recovery */
+  --digi-green: #00a651; /* Suspend / Piercing */
+  --digi-black: #231815; /* Reboot / Blocker */
+  --digi-purple: #92278f; /* Trash Interaction / Retaliation */
+  --digi-white: #ffffff; /* Neutral / Special */
+
+  /* UI Accents */
+  --digi-gold: #c9a063; /* Rare card borders */
+  --digi-cyber: #00f2ff; /* Digital/Holographic UI highlight */
+  --digi-gray: #3a3a3a; /* Card backing / placeholder */
+
+  /* Backgrounds */
+  --bg-deep-space: #0a0a0c;
+  --bg-panel: rgba(255, 255, 255, 0.05);
+}

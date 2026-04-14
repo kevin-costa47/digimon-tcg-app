@@ -1,0 +1,86 @@
+.loginContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+}
+
+.loginFormContainer {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+
+
+  .formContainer,
+  .formInput {
+    display: flex;
+    width: stretch;
+    flex-direction: column;
+    align-items: start;
+    gap: 0.75rem;
+
+    input {
+      width: stretch;
+    }
+  }
+}
+
+.loginButtonContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  width: 100%;
+
+  .loginButton {
+    width: 320px;
+  }
+}
+
+.createAccountText {
+  display: flex;
+  gap: 0.5rem;
+
+  strong {
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.errorMessage {
+  color: red;
+}
+
+input,
+select {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+select {
+  width: 100%;
+}
+
+.loginButton {
+  padding: 0.5rem 1rem;
+  background-color: white;
+  color: #007bff;
+  border: 1px solid #007bff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+
+  &:hover {
+    background-color: #0056b3;
+    color: white;
+  }
+}
