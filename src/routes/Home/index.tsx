@@ -1,26 +1,22 @@
-import { useEffect, useState } from "react";
 import { useDigimon } from "../../hooks/useDigimon";
 import InfoBox from "../../components/InfoBox";
 import styles from "./index.module.css";
+import { useEffect } from "react";
 
-import type { IDigimonCard } from "../../interface/types";
 export default function Home() {
-  const { getDigimonData } = useDigimon();
-  const [digimonOfTheDay, setDigimon] = useState<IDigimonCard>();
+  const { digimon: digimonOfTheDay, executeSearch } = useDigimon();
+
+  console.log(digimonOfTheDay);
 
   useEffect(() => {
-    getDigimonData({ name: "Alphamon" }).then((data) => {
-      if (data) {
-        setDigimon(data[0]);
-      }
-    });
+    executeSearch({ card: "BT1-084" });
   }, []);
 
   return (
     <div className={styles["homeContainer"]}>
       <section className={styles["randomContainer"]}>
         <h3>Card of the Day</h3>
-        {digimonOfTheDay && <InfoBox {...digimonOfTheDay} />}
+        {digimonOfTheDay && <InfoBox {...digimonOfTheDay[0]} />}
       </section>
     </div>
   );

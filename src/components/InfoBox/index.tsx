@@ -1,5 +1,4 @@
 import "./index.module.css";
-import { IDigimonAtributeColor } from "../../interface/atributes";
 import type { IDigimonCard } from "../../interface/types.tsx";
 import styles from "./index.module.css";
 
@@ -45,11 +44,7 @@ export default function InfoBox(digimon: IDigimonCard) {
 
           <span>
             <strong>Attribute:</strong>
-            <div
-              className={styles["infoLine"]}
-              style={{ backgroundColor: IDigimonAtributeColor.get(attribute) }}>
-              {attribute}
-            </div>
+            <div className={styles["infoLine"]}>{attribute}</div>
           </span>
 
           <div className={styles["infoEffect"]}>{main_effect}</div>

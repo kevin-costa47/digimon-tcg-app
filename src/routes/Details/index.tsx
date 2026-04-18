@@ -1,24 +1,26 @@
 import { useParams } from "react-router-dom";
 import { useDigimon } from "../../hooks/useDigimon";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo } from "react";
 import styles from "./index.module.css";
-import type { IDigimonCard } from "../../interface/types";
 
 export default function Details() {
   const { id } = useParams();
-  const { getDigimonData } = useDigimon();
-  const [setDigimonDetails, setDigimon] = useState<IDigimonCard>();
+  const { executeSearch, digimon: digimonList, isSearching } = useDigimon();
   const transverseArray = ["", "2", "3", "4"];
 
   useEffect(() => {
-    getDigimonData({ card: id }).then((data) => {
-      if (data) {
-        setDigimon(data[0]);
-      }
-    });
+    executeSearch({ card: id });
   }, []);
 
-  if (!setDigimonDetails) {
+  const setDigimonDetails = useMemo(() => {
+    return digimonList && digimonList.length > 0 ? digimonList[0] : null;
+  }, [digimonList]);
+
+  useEffect(() => {
+    console.log(setDigimonDetails);
+  }, [setDigimonDetails]);
+
+  if (isSearching || !setDigimonDetails) {
     return <div>Loading...</div>;
   }
 
@@ -30,7 +32,11 @@ export default function Details() {
         id="detailsInnerContainer">
         <div>
           <img
-            src={"https://images.digimoncard.io/images/cards/" + id + ".jpg"}
+            src={
+              "https://tcgplayer-cdn.tcgplayer.com/product/" +
+              setDigimonDetails?.tcgplayer_id +
+              "_in_600x600.jpg"
+            }
             alt={setDigimonDetails?.name}
           />
         </div>

@@ -1,26 +1,26 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
-import ListFilters from "./index";
+import LoginForm from "./index";
 
 describe("Testing List Filters", () => {
   it("check if title is being rendered", () => {
     const changePage = vi.fn();
-    render(<ListFilters changePage={changePage} />);
+    render(<LoginForm changePage={changePage} />);
     const filterHeader = screen.getByText("Log In Account");
     expect(filterHeader).toBeInTheDocument();
   });
 
   it("check if on submit is getting called when submit button is clicked", () => {
     const changePage = vi.fn();
-    render(<ListFilters changePage={changePage} />);
+    render(<LoginForm changePage={changePage} />);
     const loginButton = screen.getByTestId("login-button");
     fireEvent.click(loginButton);
     expect(loginButton).toBeInTheDocument();
   });
 
-  it("check if on submit is getting called when submit button is clicked", () => {
+  it("check if email input is being rendered", () => {
     const changePage = vi.fn();
-    render(<ListFilters changePage={changePage} />);
+    render(<LoginForm changePage={changePage} />);
     const inputText = screen.getAllByRole("textbox");
 
     expect(inputText[0]).toBeInTheDocument();

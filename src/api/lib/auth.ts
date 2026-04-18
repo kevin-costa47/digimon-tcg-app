@@ -8,6 +8,11 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "mongodb",
   }),
+  user: {
+    changeEmail: {
+      enabled: true, // This is the missing piece
+    },
+  },
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: false, // Set to false for easier testing

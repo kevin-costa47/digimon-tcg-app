@@ -5,45 +5,25 @@ import { useDigimon } from "../../hooks/useDigimon";
 import styles from "./index.module.css";
 import ListItem from "../../components/ListItem";
 import ListFilters from "../../components/ListFilters";
-import type { IDigimonCard } from "../../interface/types";
+import type { DigimonCardSearchQuery } from "../../interface/types";
 import { useNavigate } from "react-router-dom";
 
 export default function List() {
-  const { getDigimonData } = useDigimon();
-  const [digimonList, setDigimonList] = useState<IDigimonCard[]>([]);
-  const [pageSize, setPageSize] = useState<number>(20);
-
   const navigate = useNavigate();
 
+  const [pageSize, setPageSize] = useState<number>(20);
+
+  const { allDigimon, executeSearch, fetchAll, isFetchingAll } = useDigimon();
+
   useEffect(() => {
-    getDigimonData({}).then((data) => {
-      if (data) {
-        setDigimonList(data || []);
-      }
-    });
+    if (!allDigimon) fetchAll();
   }, []);
 
   const updateDigimonList = useCallback(
-    (filter: {
-      name: string;
-      attribute: string;
-      color: string;
-      type: string;
-    }) => {
-      getDigimonData({
-        name: filter.name,
-        attribute: filter.attribute,
-        color: filter.color,
-        type: filter.type,
-      }).then((data) => {
-        if (data) {
-          setDigimonList(data);
-        } else {
-          setDigimonList([]);
-        }
-      });
+    (filter: DigimonCardSearchQuery) => {
+      executeSearch(filter);
     },
-    [getDigimonData],
+    [executeSearch],
   );
 
   const clickedItem = useCallback(
@@ -53,9 +33,9 @@ export default function List() {
     [navigate],
   );
 
-  const filteredDigimonList = useMemo(() => {
-    return digimonList.slice(0, pageSize);
-  }, [digimonList, pageSize]);
+  const displayList = useMemo(() => {
+    return allDigimon ? allDigimon.slice(0, pageSize) : [];
+  }, [allDigimon, pageSize]);
 
   return (
     <div className={styles["listContainer"]}>
@@ -76,16 +56,20 @@ export default function List() {
           </select>
         </div>
 
-        {digimonList.length > 0 ? (
+        {isFetchingAll ? (
+          <h2>Loading Digimon...</h2>
+        ) : displayList.length > 0 ? (
           <div className={styles["digimonList"]}>
-            {filteredDigimonList.map(({ name, id }: IDigimonCard) => (
-              <ListItem
-                key={id}
-                name={name}
-                cardNumber={id}
-                onClick={clickedItem}
-              />
-            ))}
+            {displayList.map(
+              ({ name, cardnumber }: { name: string; cardnumber: string }) => (
+                <ListItem
+                  key={name}
+                  name={name}
+                  cardNumber={cardnumber}
+                  onClick={clickedItem}
+                />
+              ),
+            )}
           </div>
         ) : (
           <h2>No Digimon Card was found</h2>

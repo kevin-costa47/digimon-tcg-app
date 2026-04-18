@@ -2,16 +2,13 @@ import { useEffect, useState, type FormEvent } from "react";
 
 import { digimonApi } from "../../utils/httpClient";
 import styles from "./index.module.css";
+import Button from "../Button";
+import type { DigimonCardSearchQuery } from "../../interface/types";
 
 export default function ListFilters({
   onSubmit,
 }: {
-  onSubmit: (filter: {
-    name: string;
-    attribute: string;
-    color: string;
-    type: string;
-  }) => void;
+  onSubmit: (filter: DigimonCardSearchQuery) => void;
 }) {
   const [filters, setFilters] = useState<{
     attributes: string[];
@@ -29,12 +26,12 @@ export default function ListFilters({
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
-    const name = formData.get("name") as string;
+    const n = formData.get("name") as string;
     const attribute = formData.get("attribute") as string;
     const color = formData.get("color") as string;
     const type = formData.get("type") as string;
 
-    onSubmit({ name, attribute, color, type });
+    onSubmit({ n, attribute, color, type });
   }
 
   return (
@@ -90,9 +87,11 @@ export default function ListFilters({
           </div>
         </div>
 
-        <button data-testid="submit-filters" type="submit">
-          Search
-        </button>
+        <div>
+          <Button data-testid="submit-filters" type="submit">
+            Search
+          </Button>
+        </div>
       </form>
     </div>
   );

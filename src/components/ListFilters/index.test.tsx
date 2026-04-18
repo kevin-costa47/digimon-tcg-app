@@ -10,13 +10,6 @@ describe("Testing List Filters", () => {
     expect(filterHeader).toBeInTheDocument();
   });
 
-  it("check if title is being rendered", () => {
-    const onSubmit = vi.fn();
-    render(<ListFilters onSubmit={onSubmit} />);
-    const filterHeader = screen.getByText("Quick Filters");
-    expect(filterHeader).toBeInTheDocument();
-  });
-
   it("check if on submit is getting called when submit button is clicked", () => {
     const onSubmit = vi.fn();
     render(<ListFilters onSubmit={onSubmit} />);
@@ -26,7 +19,7 @@ describe("Testing List Filters", () => {
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 
-  it("check if on submit is getting called when submit button is clicked", () => {
+  it("check if filters are being rendered", () => {
     const onSubmit = vi.fn();
     render(<ListFilters onSubmit={onSubmit} />);
     const inputText = screen.getByRole("textbox");
